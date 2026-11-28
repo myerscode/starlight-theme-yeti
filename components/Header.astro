@@ -19,13 +19,13 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
 }));
 ---
 
-<div class="flex w-full items-center justify-between gap-6 px-2">
+<div class="flex w-full min-w-0 items-center justify-between gap-3 px-2 min-[50rem]:gap-6">
   <!-- Brand -->
-  <a href={siteTitleHref || "/"} class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-(--sl-color-white) no-underline">
+  <a href={siteTitleHref || "/"} class="flex min-w-0 items-center gap-2.5 text-lg font-bold tracking-tight text-(--sl-color-white) no-underline">
     {config.logo && logos.dark && (
       <>
         <img
-          class:list={["h-7 w-auto", { "light:sl-hidden": !('src' in config.logo) }]}
+          class:list={["h-7 w-auto shrink-0", { "light:sl-hidden": !('src' in config.logo) }]}
           alt={config.logo.alt}
           src={logos.dark.src}
           width={logos.dark.width}
@@ -33,7 +33,7 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
         />
         {!('src' in config.logo) && (
           <img
-            class="h-7 w-auto dark:sl-hidden"
+            class="h-7 w-auto shrink-0 dark:sl-hidden"
             alt={config.logo.alt}
             src={logos.light?.src}
             width={logos.light?.width}
@@ -42,7 +42,7 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
         )}
       </>
     )}
-    <span class:list={{ "sr-only": config.logo?.replacesTitle }}>{siteTitle}</span>
+    <span class:list={["truncate whitespace-nowrap", { "sr-only": config.logo?.replacesTitle }]}>{siteTitle}</span>
   </a>
 
   {links.length > 0 && (
@@ -68,17 +68,17 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
   )}
 
   <!-- Right side -->
-  <div class="flex items-center gap-5">
+  <div class="flex shrink-0 items-center gap-5">
     <!-- Search -->
     <div class="search-wrapper">
       <Search {...Astro.props} />
     </div>
 
-    <!-- Separator -->
-    <div class="h-6 w-px bg-(--sl-color-hairline-light)"></div>
+    <!-- On phones these live in the mobile menu footer instead -->
+    <div class="hidden h-6 w-px bg-(--sl-color-hairline-light) min-[50rem]:block"></div>
 
     <!-- Icons -->
-    <div class="flex items-center gap-5">
+    <div class="hidden items-center gap-5 min-[50rem]:flex">
       <SocialIcons {...Astro.props} />
       <div class="h-6 w-px bg-(--sl-color-hairline-light)"></div>
       <ThemeSelect />
@@ -88,20 +88,23 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
 
 <style>
   /* Style Starlight's search button to look like an input field */
-  .search-wrapper :global(button[data-open-modal]) {
-    border: 1px solid var(--sl-color-gray-5) !important;
-    border-radius: 9999px !important;
-    padding: 0.4rem 0.875rem !important;
-    background: var(--sl-color-gray-6) !important;
-    font-size: var(--sl-text-sm) !important;
-    color: var(--sl-color-gray-3) !important;
-    gap: 0.5rem !important;
-    min-width: 12rem;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
+  /* Below 50rem Starlight shows an icon-only search button; keep that */
+  @media (min-width: 50rem) {
+    .search-wrapper :global(button[data-open-modal]) {
+      border: 1px solid var(--sl-color-gray-5) !important;
+      border-radius: 9999px !important;
+      padding: 0.4rem 0.875rem !important;
+      background: var(--sl-color-gray-6) !important;
+      font-size: var(--sl-text-sm) !important;
+      color: var(--sl-color-gray-3) !important;
+      gap: 0.5rem !important;
+      min-width: 12rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
 
-  .search-wrapper :global(button[data-open-modal]:hover) {
-    border-color: var(--sl-color-text-accent) !important;
+    .search-wrapper :global(button[data-open-modal]:hover) {
+      border-color: var(--sl-color-text-accent) !important;
+    }
   }
 
   /* Social icon sizing */
