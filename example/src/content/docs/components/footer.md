@@ -19,6 +19,14 @@ The timestamp under the content, enabled by `lastUpdated: true` in the Starlight
 
 The "Edit page" link, pointing at this file in the repo via the `editLink.baseUrl` config.
 
+## PageActions
+
+"Copy as Markdown" copies this page's source, so it has to survive any Markdown, including HTML that closes a script tag:
+
+```html
+<script>console.log("Rupert");</script>
+```
+
 ## Footer
 
 The container that lays all of the above out.
