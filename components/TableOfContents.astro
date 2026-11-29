@@ -1,4 +1,6 @@
 ---
+import TocItem from "./TocItem.astro";
+
 const { toc } = Astro.locals.starlightRoute;
 ---
 
@@ -7,24 +9,7 @@ const { toc } = Astro.locals.starlightRoute;
     <nav aria-labelledby="starlight__on-this-page" class="toc">
       <h2 id="starlight__on-this-page" class="toc-heading">{Astro.locals.t("tableOfContents.onThisPage")}</h2>
       <ul class="toc-list">
-        {toc.items.map((heading) => (
-          <li>
-            <a href={`#${heading.slug}`} class="toc-link">
-              {heading.text}
-            </a>
-            {heading.children.length > 0 && (
-              <ul class="toc-sublist">
-                {heading.children.map((child) => (
-                  <li>
-                    <a href={`#${child.slug}`} class="toc-link toc-link-child">
-                      {child.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
+        {toc.items.map((heading) => <TocItem heading={heading} depth={0} />)}
       </ul>
     </nav>
   </starlight-toc>
@@ -49,7 +34,7 @@ const { toc } = Astro.locals.starlightRoute;
     gap: 0.125rem;
   }
 
-  .toc-sublist {
+  .toc :global(.toc-sublist) {
     list-style: none;
     padding: 0;
     margin: 0.125rem 0 0 0;
@@ -58,7 +43,7 @@ const { toc } = Astro.locals.starlightRoute;
     gap: 0.125rem;
   }
 
-  .toc-link {
+  .toc :global(.toc-link) {
     display: block;
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
@@ -69,17 +54,21 @@ const { toc } = Astro.locals.starlightRoute;
     transition: color 0.15s;
   }
 
-  .toc-link:hover {
+  .toc :global(.toc-link:hover) {
     color: var(--sl-color-white);
   }
 
-  .toc-link[aria-current="true"] {
+  .toc :global(.toc-link[aria-current="true"]) {
     color: var(--sl-color-text-accent);
     font-weight: 500;
   }
 
-  .toc-link-child {
-    padding-left: 1.25rem;
+  /* Indent each level below the top one (deeper levels with maxHeadingLevel > 3) */
+  .toc :global(.toc-link[data-depth]) {
+    padding-left: calc(0.5rem + 0.75rem * var(--toc-depth, 0));
+  }
+
+  .toc :global(.toc-link-child) {
     font-size: 0.75rem;
   }
 </style>

@@ -1,0 +1,23 @@
+---
+import type { MarkdownHeading } from "astro";
+
+type TocHeading = MarkdownHeading & { children: TocHeading[] };
+interface Props { heading: TocHeading; depth: number; }
+const { heading, depth } = Astro.props;
+---
+
+<li>
+  <a
+    href={`#${heading.slug}`}
+    class:list={["toc-link", { "toc-link-child": depth > 0 }]}
+    data-depth={depth || undefined}
+    style={depth ? `--toc-depth: ${depth}` : undefined}
+  >
+    {heading.text}
+  </a>
+  {heading.children.length > 0 && (
+    <ul class="toc-sublist">
+      {heading.children.map((child) => <Astro.self heading={child} depth={depth + 1} />)}
+    </ul>
+  )}
+</li>
