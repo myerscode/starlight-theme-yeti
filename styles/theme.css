@@ -63,6 +63,18 @@
   margin-bottom: 1em;
 }
 
+/* The theme replaces MarkdownContent, so Starlight's markdown.css (which makes
+   tables scroll) never loads. On phones, scroll wide tables inside the column
+   instead of widening the page. shortcut: desktop keeps full-width tables, so a
+   table wider than the content column still overflows there. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 .sl-markdown-content th,
 .sl-markdown-content td {
   padding: 0.5rem 0.75rem;
