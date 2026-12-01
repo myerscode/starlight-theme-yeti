@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-01
+### New Features
+- [`f2293b1`](https://github.com/myerscode/starlight-theme-yeti/commit/f2293b1a00f8951144c1fe0a8c1bd4090d96508b) - **ci**: add shared dependabot auto-merge *(PR [#20](https://github.com/myerscode/starlight-theme-yeti/pull/20) by [@oniice](https://github.com/oniice))*
+
+### Bug Fixes
+- [`b5c3b68`](https://github.com/myerscode/starlight-theme-yeti/commit/b5c3b6816589a39a9be52c7b65f429480c4b5713) - **ci**: sync checkout before changelog commit and backfill 1.3.0 *(commit by [@oniice](https://github.com/oniice))*
+- [`2916cb7`](https://github.com/myerscode/starlight-theme-yeti/commit/2916cb7d39fe706490ab50c85b8245f1090b2002) - **theme**: restore spacing and inline images *(PR [#39](https://github.com/myerscode/starlight-theme-yeti/pull/39) by [@oniice](https://github.com/oniice))*
+- [`cfb7cc8`](https://github.com/myerscode/starlight-theme-yeti/commit/cfb7cc800b7088edbe4899f9fd0b251f2eaf0a16) - **layout**: make the theme usable on phones *(PR [#40](https://github.com/myerscode/starlight-theme-yeti/pull/40) by [@oniice](https://github.com/oniice))*
+- [`e085cba`](https://github.com/myerscode/starlight-theme-yeti/commit/e085cba4833c97c73f6926961656a4254a780fbe) - **footer**: harden Copy as Markdown *(PR [#41](https://github.com/myerscode/starlight-theme-yeti/pull/41) by [@oniice](https://github.com/oniice))*
+- [`dcc76a0`](https://github.com/myerscode/starlight-theme-yeti/commit/dcc76a089fca9ce02dbc1c8b0461411430f959e0) - **sidebar**: render badges and link attributes *(PR [#42](https://github.com/myerscode/starlight-theme-yeti/pull/42) by [@oniice](https://github.com/oniice))*
+- [`e80f40c`](https://github.com/myerscode/starlight-theme-yeti/commit/e80f40caa1822e41eb17915245512e185703c5b5) - **toc**: show every configured heading level *(PR [#43](https://github.com/myerscode/starlight-theme-yeti/pull/43) by [@oniice](https://github.com/oniice))*
+- [`e1c1618`](https://github.com/myerscode/starlight-theme-yeti/commit/e1c161811988dc5f68568ab67f387dddf7b29416) - **a11y**: clarify sidebar groups, theme toggle, TOC *(PR [#44](https://github.com/myerscode/starlight-theme-yeti/pull/44) by [@oniice](https://github.com/oniice))*
+
+
 ## [1.3.0] - 2026-10-12
 ### New Features
 - [`90165b9`](https://github.com/myerscode/starlight-theme-yeti/commit/90165b9231453433017d4df9c6c5416a58e6e55b) - **changelog**: link from auto-generated and custom sidebars *(commit by [@oniice](https://github.com/oniice))*
@@ -34,3 +48,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - [`6036821`](https://github.com/myerscode/starlight-theme-yeti/commit/60368212fe9f0037e8127ff1ba3e4856f919fdea) - **components**: extract shared parseIcon helper *(commit by [@oniice](https://github.com/oniice))*
 
 [1.2.0]: https://github.com/myerscode/starlight-theme-yeti/compare/1.1.0...1.2.0
+[1.3.1]: https://github.com/myerscode/starlight-theme-yeti/compare/1.3.0...1.3.1
