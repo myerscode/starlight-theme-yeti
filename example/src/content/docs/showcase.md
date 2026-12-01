@@ -66,6 +66,30 @@ pnpm dev
 3. Add `[lucide:*]` icons to sidebar labels
 4. Build
 
+## Badges and Inline Images
+
+Badge rows written on consecutive lines, as in a README, stay on one line:
+
+[![Latest Stable Version](https://img.shields.io/badge/stable-1.3.0-blue)](https://www.npmjs.com/package/@myerscode/starlight-theme-yeti)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/myerscode/starlight-theme-yeti/blob/main/LICENSE)
+![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+
+### Method reference
+
+A third-level heading directly followed by a paragraph, then a code block.
+
+```php
+$bag->map(fn ($item) => $item * 2);
+```
+
+#### Parameters
+
+A fourth-level heading followed by a list.
+
+- `$callback` runs for every item
+- `$keys` also passes the key
+
 ## Horizontal Rule
 
 ---

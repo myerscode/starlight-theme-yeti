@@ -11,6 +11,24 @@
   line-height: 1.3;
 }
 
+/* Starlight wraps headings in .sl-heading-wrapper; space the wrapper so content
+   (tables, code blocks, lists) and sub-headings don't sit tight under a title */
+.sl-markdown-content .sl-heading-wrapper {
+  margin-bottom: 0.75em;
+}
+
+.sl-markdown-content .sl-heading-wrapper + .sl-heading-wrapper {
+  margin-top: 1em;
+}
+
+/* Tailwind's preflight makes images block-level, which stacks README badge rows */
+.sl-markdown-content img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+}
+
 .sl-markdown-content p {
   margin-bottom: 1em;
 }
