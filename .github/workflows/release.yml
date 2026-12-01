@@ -1,17 +1,26 @@
 name: Release
 
+# main forbids direct pushes (baseline ruleset requires a pull request), so
+# nothing here commits to main:
+#   1. bump "version" in package.json through a normal PR first
+#   2. dispatch this workflow with that version
+# It publishes that commit to npm, tags it, creates the GitHub release and lands
+# the regenerated CHANGELOG.md through an auto-merged PR.
+
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version (e.g. 0.2.0)'
+        description: 'Version (e.g. 0.2.0) — must match package.json on main'
         required: true
         type: string
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+# contents: tag + release; pull-requests: the CHANGELOG PR; id-token: npm OIDC
 permissions:
   contents: write
+  pull-requests: write
   id-token: write
 
 jobs:
@@ -34,12 +43,23 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Validate version format
+      # Fail before publishing anything: publishing to npm cannot be undone
+      - name: Validate version
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo "Error: Version must be in SemVer format MAJOR.MINOR.PATCH (e.g. 0.2.0)"
+            exit 1
+          fi
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "$PKG_VERSION" != "$VERSION" ]; then
+            echo "Error: package.json on main is $PKG_VERSION, not $VERSION."
+            echo "Bump it in a pull request (chore: release $VERSION), merge, then re-run."
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
+            echo "Error: tag $VERSION already exists"
             exit 1
           fi
 
@@ -53,54 +73,20 @@ jobs:
       - name: Update npm
         run: npm install -g npm@latest
 
-      - name: Set package version
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
-
       # Authenticates via OIDC trusted publishing — no npm token needed
       - name: Publish to NPM
         run: npm publish --provenance --access public
 
-      # Commits via the GitHub API are signed by GitHub and show as Verified.
-      # Runs only after a successful publish, so failed runs leave nothing to clean up.
-      - name: Commit version bump
-        id: bump
-        uses: planetscale/ghcommit-action@v0.2.22
-        with:
-          commit_message: "chore: release ${{ steps.version.outputs.tag }}"
-          repo: ${{ github.repository }}
-          branch: main
-          file_pattern: package.json
-        env:
-          GITHUB_TOKEN: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
-
-      # The bump commit was created server-side via the API, so the local
-      # checkout is behind main and does not have that commit. Fetch and reset
-      # to it so the later changelog commit chains onto it rather than the
-      # stale checkout HEAD (which otherwise fails ghcommit's parent check).
-      - name: Sync local checkout
-        if: steps.bump.outputs.commit-hash
-        env:
-          SHA: ${{ steps.bump.outputs.commit-hash }}
-        run: |
-          git fetch origin main
-          git reset --hard "$SHA"
-
-      # Tag the release commit so the tagged tree matches what was published to npm.
-      # The local tag (at the checked-out HEAD) exists only for changelog generation;
-      # its range differs from the remote tag by just the chore commit, which is excluded.
+      # Tag the published commit. The local tag exists only for changelog generation.
       - name: Create tag
         env:
           GH_TOKEN: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
-          SHA: ${{ steps.bump.outputs.commit-hash }}
         run: |
           git tag "$TAG"
-          # If no bump commit was needed (version already on main), tag HEAD instead
           gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
             -f ref="refs/tags/${TAG}" \
-            -f sha="${SHA:-$(git rev-parse HEAD)}"
+            -f sha="$(git rev-parse HEAD)"
 
       - name: Get previous tag
         id: previous
@@ -147,13 +133,27 @@ jobs:
           writeToFile: true
           changelogFilePath: CHANGELOG.md
 
-      - name: Commit changelog
+      # Same pattern as myerscode/workflows php-release: the release notes above
+      # already carry the changelog, this only lands CHANGELOG.md in the repo.
+      - name: Open CHANGELOG pull request
         if: steps.previous.outputs.found == 'true'
-        uses: planetscale/ghcommit-action@v0.2.22
+        id: changelog_pr
+        uses: peter-evans/create-pull-request@v7
         with:
-          commit_message: "docs: update changelog for ${{ steps.version.outputs.tag }}"
-          repo: ${{ github.repository }}
-          branch: main
-          file_pattern: CHANGELOG.md
+          token: ${{ secrets.PAT || github.token }}
+          branch: changelog/${{ steps.version.outputs.tag }}
+          base: main
+          commit-message: "docs: update changelog for ${{ steps.version.outputs.tag }}"
+          title: "docs: update changelog for ${{ steps.version.outputs.tag }}"
+          body: Automated CHANGELOG update for release `${{ steps.version.outputs.tag }}`.
+          add-paths: CHANGELOG.md
+          delete-branch: true
+
+      - name: Merge the CHANGELOG PR
+        if: steps.previous.outputs.found == 'true' && steps.changelog_pr.outputs.pull-request-number
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT || github.token }}
+          PR: ${{ steps.changelog_pr.outputs.pull-request-number }}
+        run: |
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch \
+            || gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --auto
