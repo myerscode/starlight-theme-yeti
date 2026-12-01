@@ -41,7 +41,8 @@ export default defineConfig({
       // linkableGroups makes group headings clickable; [lucide:*] renders icons
       sidebar: linkableGroups([
         { label: '[lucide:home] Welcome', slug: '' },
-        { label: '[lucide:sparkles] Showcase', slug: 'showcase' },
+        // Sidebar badges and link attrs are passed through to the theme's sidebar
+        { label: '[lucide:sparkles] Showcase', slug: 'showcase', badge: { text: 'New', variant: 'tip' } },
         // The changelog is an injected route, not a content page: the theme
         // rewires this entry to the rendered page, keeping its position and label.
         // Omit it and the link is appended to the end of the sidebar instead.
@@ -62,6 +63,11 @@ export default defineConfig({
           slug: 'components',
           autogenerate: { directory: 'components' },
           collapsed: true,
+        },
+        {
+          label: '[lucide:github] Source',
+          link: 'https://github.com/myerscode/starlight-theme-yeti',
+          attrs: { target: '_blank', rel: 'noopener' },
         },
       ]),
       plugins: [

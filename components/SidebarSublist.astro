@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { Badge } from "@astrojs/starlight/components";
 import { parseIcon } from "./parse-icon";
 
 interface Link { type: "link"; label: string; href: string; isCurrent: boolean; badge: any; attrs: Record<string, any>; }
@@ -11,6 +12,13 @@ const { sublist, nested, nestedCount } = Astro.props;
 
 function containsCurrent(entries: SidebarEntry[]): boolean {
   return entries.some((e) => (e.type === "link" ? e.isCurrent : containsCurrent(e.entries)));
+}
+
+// User link attributes (target, rel, data-*); class is merged into class:list
+// and the theme's internal data-index marker is dropped
+function linkAttrs(attrs: Record<string, any> = {}) {
+  const { class: _class, "data-index": _index, ...rest } = attrs;
+  return rest;
 }
 
 function findIndexEntry(entries: SidebarEntry[]): Link | null {
@@ -28,9 +36,11 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
       return (
         <li>
           <a
+            {...linkAttrs(entry.attrs)}
             href={entry.href}
             aria-current={entry.isCurrent && "page"}
             class:list={[
+              entry.attrs?.class,
               "flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm no-underline transition-colors",
               entry.isCurrent
                 ? "bg-(--sl-color-text-accent) font-medium text-(--sl-color-text-invert)"
@@ -39,6 +49,7 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
           >
             {icon && <Icon name={icon} width="16" height="16" class="shrink-0 opacity-70" />}
             <span>{text}</span>
+            {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
           </a>
         </li>
       );
@@ -67,11 +78,13 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
               >
                 {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
                 <span>{gText}</span>
+                {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
               </a>
             ) : (
               <span class="flex flex-1 items-center gap-2 text-sm font-semibold text-(--sl-color-white)">
                 {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
                 <span>{gText}</span>
+                {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
               </span>
             )}
             <svg class="h-4 w-4 shrink-0 text-(--sl-color-gray-3) transition-transform duration-200 group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
