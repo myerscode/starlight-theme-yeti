@@ -64,35 +64,42 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
 
     return (
       <li class={!nested ? "pt-3 first:pt-0" : ""}>
-        <details open={isOpen} class="group" data-group={gText} data-current={hasCurrent || undefined}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-1 rounded-md px-2.5 py-1.5 [&::-webkit-details-marker]:hidden">
-            {indexEntry ? (
-              <a
-                href={indexEntry.href}
-                aria-current={isGroupActive && "page"}
-                class:list={[
-                  "flex flex-1 items-center gap-2 text-sm font-semibold no-underline transition-colors",
-                  isGroupActive ? "text-(--sl-color-text-accent)" : "text-(--sl-color-white) hover:text-(--sl-color-text-accent)",
-                ]}
-                onclick="event.stopPropagation()"
-              >
-                {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
-                <span>{gText}</span>
-                {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
-              </a>
-            ) : (
-              <span class="flex flex-1 items-center gap-2 text-sm font-semibold text-(--sl-color-white)">
-                {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
-                <span>{gText}</span>
-                {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
-              </span>
-            )}
-            <svg class="h-4 w-4 shrink-0 text-(--sl-color-gray-3) transition-transform duration-200 group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
-          </summary>
-          <div class="ml-1 mt-1">
-            <Astro.self sublist={childEntries} nested nestedCount={nestedCount + 1} />
-          </div>
-        </details>
+        {/* A link inside <summary> is both "follow" and "toggle" for keyboard and screen
+            reader users, so a linked heading sits over the row and summary only toggles */}
+        <div class="relative">
+          {indexEntry && (
+            <a
+              href={indexEntry.href}
+              aria-current={isGroupActive && "page"}
+              class:list={[
+                "absolute top-0 left-0 right-9 z-10 flex h-8 items-center gap-2 rounded-md px-2.5 text-sm font-semibold no-underline transition-colors",
+                isGroupActive ? "text-(--sl-color-text-accent)" : "text-(--sl-color-white) hover:text-(--sl-color-text-accent)",
+              ]}
+            >
+              {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
+              <span>{gText}</span>
+              {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
+            </a>
+          )}
+          <details open={isOpen} class="group" data-group={gText} data-current={hasCurrent || undefined}>
+            <summary
+              aria-label={indexEntry ? gText : undefined}
+              class:list={["flex h-8 cursor-pointer list-none items-center gap-1 rounded-md px-2.5 [&::-webkit-details-marker]:hidden", indexEntry ? "justify-end" : "justify-between"]}
+            >
+              {!indexEntry && (
+                <span class="flex flex-1 items-center gap-2 text-sm font-semibold text-(--sl-color-white)">
+                  {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
+                  <span>{gText}</span>
+                  {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
+                </span>
+              )}
+              <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-(--sl-color-gray-3) transition-transform duration-200 group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
+            </summary>
+            <div class="ml-1 mt-1">
+              <Astro.self sublist={childEntries} nested nestedCount={nestedCount + 1} />
+            </div>
+          </details>
+        </div>
       </li>
     );
   })}

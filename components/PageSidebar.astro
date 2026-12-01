@@ -2,10 +2,7 @@
 import TableOfContents from "virtual:starlight/components/TableOfContents";
 const { toc } = Astro.locals.starlightRoute;
 const hasToc = toc && toc.items.length > 0;
+// TableOfContents is already a labelled <nav>; wrapping it in another doubled the landmark
 ---
 
-{hasToc && (
-  <nav aria-label={Astro.locals.t("tableOfContents.onThisPage")}>
-    <TableOfContents {...Astro.props} />
-  </nav>
-)}
+{hasToc && <TableOfContents {...Astro.props} />}
