@@ -1,20 +1,54 @@
 ---
 import MobileMenuToggle from "virtual:starlight/components/MobileMenuToggle";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
+<!-- Breakpoints use 50rem to match Starlight's mobile menu, which switches there -->
 <div class="flex min-h-screen flex-col">
-  <header class="sticky top-0 z-50 flex h-16 items-center border-b border-(--sl-color-hairline) bg-(--sl-color-bg)/90 px-4 backdrop-blur-md">
+  <header class:list={["sticky top-0 z-50 flex h-16 items-center border-b border-(--sl-color-hairline) bg-(--sl-color-bg)/90 pl-4 backdrop-blur-md min-[50rem]:pr-4", hasSidebar ? "pr-14" : "pr-4"]}>
     <slot name="header" />
   </header>
   <div class="flex flex-1">
-    <nav class="hidden w-64 shrink-0 border-r border-(--sl-color-hairline) md:block" aria-label="Main">
-      <MobileMenuToggle {...Astro.props} />
-      <div id="starlight__sidebar" class="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+    <!-- The column always renders on desktop (empty on splash pages), as before -->
+    <nav class="shrink-0 min-[50rem]:w-64 min-[50rem]:border-r min-[50rem]:border-(--sl-color-hairline) print:hidden" aria-label={Astro.locals.t("sidebarNav.accessibleLabel")}>
+      {hasSidebar && <MobileMenuToggle {...Astro.props} />}
+      <script>
+        // Mobile menu: Starlight's toggle opens #starlight__sidebar as a popover.
+        // Drop the popover attribute on desktop, where the sidebar is always shown,
+        // and trap focus in the menu while it is open (as Starlight's own frame does).
+        class YetiSidebarPane extends HTMLElement {
+          constructor() {
+            super();
+            const desktop = matchMedia("(min-width: 50rem)");
+            const reset = () => { this.popover = desktop.matches ? null : "auto"; };
+            reset();
+            desktop.addEventListener("change", reset);
+            this.addEventListener("toggle", (event) => {
+              const open = (event as ToggleEvent).newState === "open";
+              document.querySelectorAll<HTMLElement>(".yeti-main-frame, .sl-skip-link").forEach((el) => el.toggleAttribute("inert", open));
+            });
+          }
+        }
+        if (!customElements.get("sl-sidebar-pane")) customElements.define("sl-sidebar-pane", YetiSidebarPane);
+      </script>
+      <sl-sidebar-pane
+        popover=""
+        id="starlight__sidebar"
+        class="fixed inset-x-0 top-16 bottom-0 z-40 m-0 h-auto w-full overflow-y-auto border-0 bg-(--sl-color-bg) p-0 text-inherit min-[50rem]:sticky min-[50rem]:bottom-auto min-[50rem]:block min-[50rem]:h-[calc(100vh-4rem)] min-[50rem]:w-64"
+      >
         <slot name="sidebar" />
-      </div>
+      </sl-sidebar-pane>
     </nav>
-    <div class="min-w-0 flex-1">
+    <div class="yeti-main-frame min-w-0 flex-1">
       <slot />
     </div>
   </div>
 </div>
+
+<style is:global>
+  /* Starlight's menu button is fixed at the navbar z-index (10); lift it above the sticky z-50 header */
+  .sl-menu-button {
+    z-index: 60;
+  }
+</style>
