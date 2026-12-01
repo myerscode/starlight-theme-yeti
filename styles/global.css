@@ -1,3 +1,6 @@
+/* Starlight's documented Tailwind layer order: utilities must beat starlight.reset */
+@layer base, starlight, theme, components, utilities;
+
 @import "tailwindcss";
 @source "../components/**/*.astro";
 @source "../../src/content/docs/**/*.md";
