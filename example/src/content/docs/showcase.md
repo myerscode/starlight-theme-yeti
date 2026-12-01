@@ -1,6 +1,9 @@
 ---
 title: Component Showcase
 description: Typography, code blocks, tables, lists, and admonitions as styled by the theme
+# Show fourth-level headings in the table of contents too
+tableOfContents:
+  maxHeadingLevel: 4
 banner:
   content: 'This is the <strong>Banner</strong> component — set via <code>banner.content</code> frontmatter on any page.'
 ---
