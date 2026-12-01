@@ -16,7 +16,7 @@ const linkClass = "inline-flex items-center gap-1.5 text-sm text-(--sl-color-gra
 {(showCopy || showAi) && (
   <div class="flex items-center gap-4">
     {showCopy && (
-      <button type="button" data-copy-markdown class={`${linkClass} cursor-pointer bg-transparent p-0`}>
+      <button type="button" data-copy-markdown aria-live="polite" class={`${linkClass} cursor-pointer bg-transparent p-0`}>
         <Icon name="lucide:copy" width="14" height="14" class="shrink-0" />
         <span data-label>Copy as Markdown</span>
       </button>
@@ -38,7 +38,8 @@ const linkClass = "inline-flex items-center gap-1.5 text-sm text-(--sl-color-gra
 
 {showCopy && (
   <>
-    <script type="text/plain" data-page-markdown set:html={markdown} />
+    {/* JSON with "<" escaped, so a literal </script> in the page source cannot close this tag early */}
+    <script type="application/json" data-page-markdown set:html={JSON.stringify(markdown).replace(/</g, "\\u003c")} />
     <script is:inline>
       (function () {
         const button = document.querySelector('[data-copy-markdown]');
@@ -46,10 +47,18 @@ const linkClass = "inline-flex items-center gap-1.5 text-sm text-(--sl-color-gra
         if (!button || !source) return;
         const label = button.querySelector('[data-label]');
         const original = label.textContent;
-        button.addEventListener('click', async () => {
-          await navigator.clipboard.writeText(source.textContent);
-          label.textContent = 'Copied';
+        const flash = (text) => {
+          label.textContent = text;
           setTimeout(() => (label.textContent = original), 1500);
+        };
+        button.addEventListener('click', async () => {
+          try {
+            // The clipboard API is missing on insecure (http) origins and can be denied
+            await navigator.clipboard.writeText(JSON.parse(source.textContent));
+            flash('Copied');
+          } catch {
+            flash('Copy failed');
+          }
         });
       })();
     </script>
