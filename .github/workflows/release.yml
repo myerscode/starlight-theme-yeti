@@ -138,7 +138,7 @@ jobs:
       - name: Open CHANGELOG pull request
         if: steps.previous.outputs.found == 'true'
         id: changelog_pr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.PAT || github.token }}
           branch: changelog/${{ steps.version.outputs.tag }}
