@@ -20,6 +20,9 @@
     "tailwind",
     "documentation"
   ],
+  "scripts": {
+    "test": "node --test tests/"
+  },
   "publishConfig": {
     "access": "public"
   },

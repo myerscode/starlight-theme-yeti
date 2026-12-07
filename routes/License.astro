@@ -1,0 +1,36 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+// @ts-ignore — virtual modules provided by the plugin's Vite integration
+import { compiledContent, getHeadings, text } from "virtual:starlight-theme-yeti/license";
+// @ts-ignore
+import { license } from "virtual:starlight-theme-yeti/config";
+import { parseIcon } from "../components/parse-icon";
+
+// Markdown licences keep their own H1 as the title; a plain LICENSE uses the label text.
+const headings: { depth: number; slug: string; text: string }[] = getHeadings();
+const title = headings.find((h) => h.depth === 1)?.text ?? parseIcon(license.label).text;
+const html = compiledContent ? (await compiledContent()).replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, "") : null;
+---
+
+<StarlightPage
+  frontmatter={{ title, tableOfContents: html ? { minHeadingLevel: 2, maxHeadingLevel: 3 } : false }}
+  headings={headings.filter((h) => h.depth > 1)}
+>
+  {html ? <Fragment set:html={html} /> : <pre class="license-text">{text}</pre>}
+</StarlightPage>
+
+<style>
+  .license-text {
+    max-width: 80ch;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono, var(--sl-font-system-mono));
+    font-size: var(--sl-text-sm);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

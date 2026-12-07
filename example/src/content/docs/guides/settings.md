@@ -151,6 +151,30 @@ The link is appended as the **last** entry of your `sidebar` config. If you leav
 
 The page is served at a single root-locale route; there are no per-locale changelogs.
 
+### `license`
+
+Renders the project's licence as a page inside the normal Starlight frame, linked from the sidebar in the same way as the changelog. A plain-text `LICENSE` is shown as preformatted text with its line breaks kept; a Markdown file (`.md`) is rendered as Markdown, and its `# Heading` becomes the page title. This site's [License](/license/) page is built from the repo's `LICENSE`.
+
+```js
+// A string is shorthand for `{ file }`
+starlightThemeYeti({ license: './LICENSE' })
+
+// Omitted or `false` (the default) means no licence page
+starlightThemeYeti({ license: false })
+
+// or with every option
+starlightThemeYeti({
+  license: {
+    file: './LICENSE',                // relative to your project root; must exist
+    slug: 'license',                  // page is served at /license/ (default)
+    label: '[lucide:scale] License',  // sidebar label; `[icon-set:name]` icons work (default)
+    showInFooter: true,               // also link to it next to "Edit page" (default: false)
+  },
+})
+```
+
+Placement works like `changelog`: point a sidebar entry at it (`slug: 'license'` or `link: '/license/'`) to choose its position and label, otherwise it is appended after everything else. A missing file, an invalid `slug`, or a `slug` shared with the changelog fails the build with a clear error.
+
 ## `linkableGroups` sidebar helper
 
 Starlight group headings are plain text by default. `linkableGroups` pre-processes your sidebar so groups with a `slug` get clickable headings:
