@@ -78,6 +78,10 @@ Badge rows written on consecutive lines, as in a README, stay on one line:
 ![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 
+### [Linked heading](/guides/)
+
+A heading that is a link, as READMEs often write them, keeps the heading style and underlines on hover.
+
 ### Method reference
 
 A third-level heading directly followed by a paragraph, then a code block.
