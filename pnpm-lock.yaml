@@ -36,8 +36,8 @@ importers:
         specifier: 0.43.2
         version: 0.43.2(astro@7.4.14(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
       '@iconify-json/lucide':
-        specifier: 1.2.159
-        version: 1.2.159
+        specifier: 1.2.164
+        version: 1.2.164
       '@myerscode/starlight-theme-yeti':
         specifier: workspace:*
         version: link:..
@@ -362,8 +362,8 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.2':
     resolution: {integrity: sha512-SNI7EgUSiADqbqUzzMbj1ZeC/r2pa5eg3KyFOGAd3a7EsIA4qzjXQLp+ODWQtHVDKFCdGs4J3ovSJUqvKIK96g==}
 
-  '@iconify-json/lucide@1.2.159':
-    resolution: {integrity: sha512-rE8dHb2LRSR2Vl6L6LspAJ83uPNKOIbEE8BLLo/ObQT8xHIEE3zmwIpO9LcZPjTsEnICSxWPFJcJ0Q38nxuZPw==}
+  '@iconify-json/lucide@1.2.164':
+    resolution: {integrity: sha512-tbG4UZDVWl0pSHlp1ot+i8WpKeYLerBFj/I3UFlD9QeTtOvUwaI0o/2GwbR0F2muZOrQyVrMI+kceioRBt0hmQ==}
 
   '@iconify/tools@5.0.14':
     resolution: {integrity: sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA==}
@@ -2173,7 +2173,7 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.2
 
-  '@iconify-json/lucide@1.2.159':
+  '@iconify-json/lucide@1.2.164':
     dependencies:
       '@iconify/types': 2.0.0
 
