@@ -6,6 +6,21 @@ const palettes = ["yeti", "black", "blue", "green", "orange", "purple", "red", "
 
 export type YetiPalette = (typeof palettes)[number];
 
+/** A theme-rendered page (changelog, licence). A string is shorthand for `{ file }`; `false` disables it. */
+export type PageOption =
+  | false
+  | string
+  | {
+      /** Path to the source file, relative to the project root, e.g. `./CHANGELOG.md`. */
+      file: string;
+      /** Route slug, e.g. `changelog` serves the page at `/changelog/`. */
+      slug?: string;
+      /** Sidebar label; `[icon-set:name]` icons work. */
+      label?: string;
+      /** Also link to the page from the footer. Defaults to `false`. */
+      showInFooter?: boolean;
+    };
+
 export interface YetiThemeConfig {
   /** Override specific components. Pass `false` to disable an override. */
   overrides?: Partial<Record<string, string | false>>;
@@ -35,25 +50,19 @@ export interface YetiThemeConfig {
   pageActions?: { copyMarkdown?: boolean; openInChatGPT?: boolean; openInClaude?: boolean };
   /**
    * Render a Markdown changelog in the Keep a Changelog format as a styled
-   * page, linked from the end of the sidebar. A string is shorthand for
-   * `{ file }`; `false` (the default) disables it.
+   * page, linked from the end of the sidebar. Defaults: slug `changelog`,
+   * label `[lucide:history] Changelog`. `false` (the default) disables it.
    */
-  changelog?:
-    | false
-    | string
-    | {
-        /** Path to the changelog Markdown file, relative to the project root, e.g. `./CHANGELOG.md`. */
-        file: string;
-        /** Route slug. Defaults to `changelog`, so the page is served at `/changelog/`. */
-        slug?: string;
-        /** Sidebar label. Defaults to `[lucide:history] Changelog`. */
-        label?: string;
-        /** Also link to the page from the footer. Defaults to `false`. */
-        showInFooter?: boolean;
-      };
+  changelog?: PageOption;
+  /**
+   * Render the project's licence (a plain-text `LICENSE` or a Markdown file)
+   * as a page, linked from the end of the sidebar. Defaults: slug `license`,
+   * label `[lucide:scale] License`. `false` (the default) disables it.
+   */
+  license?: PageOption;
 }
 
-interface ChangelogConfig {
+export interface PageConfig {
   file: string;
   slug: string;
   label: string;
@@ -63,37 +72,85 @@ interface ChangelogConfig {
   inSidebar: boolean;
 }
 
+const PKG = "@myerscode/starlight-theme-yeti";
+
 /**
- * Wires the changelog into a user-defined sidebar. The changelog is an injected
- * route rather than a content entry, so an entry pointing at it with `slug`
- * would fail Starlight's validation; rewrite any such entry (or a matching
- * `link`) in place so the user's position and label are respected. When no
- * entry exists, append the link at the end.
+ * Wires a theme page (changelog, licence) into a user-defined sidebar. The
+ * page is an injected route rather than a content entry, so an entry pointing
+ * at it with `slug` would fail Starlight's validation; rewrite any such entry
+ * (or a matching `link`) in place so the user's position and label are
+ * respected. When no entry exists, append the link at the end.
  */
-function wireChangelogLink(sidebar: any[], changelog: ChangelogConfig): any[] {
-  const link = `/${changelog.slug}/`;
+export function wirePageLink(sidebar: any[], page: Pick<PageConfig, "slug" | "label">): any[] {
+  const link = `/${page.slug}/`;
   const normalise = (path: string) => path.replace(/^\/+|\/+$/g, "");
-  const isChangelog = (entry: any) =>
-    entry?.slug === changelog.slug ||
-    (typeof entry?.link === "string" && normalise(entry.link) === changelog.slug);
+  const isPage = (entry: any) =>
+    entry?.slug === page.slug ||
+    (typeof entry?.link === "string" && normalise(entry.link) === page.slug);
 
   let found = false;
   const rewire = (entries: any[]): any[] =>
     entries.map((entry) => {
-      if (isChangelog(entry)) {
+      if (isPage(entry)) {
         found = true;
         const { slug: _slug, link: _link, ...rest } = entry;
-        return { ...rest, label: entry.label ?? changelog.label, link };
+        return { ...rest, label: entry.label ?? page.label, link };
       }
       if (Array.isArray(entry?.items)) return { ...entry, items: rewire(entry.items) };
       return entry;
     });
 
   const entries = rewire(sidebar);
-  return found ? entries : [...entries, { label: changelog.label, link }];
+  return found ? entries : [...entries, { label: page.label, link }];
 }
 
-const PKG = "@myerscode/starlight-theme-yeti";
+/**
+ * Resolves a page option into its config, or `null` when disabled. `name`
+ * ("Changelog", "License") is used in error messages.
+ */
+export function resolvePage(
+  name: string,
+  option: PageOption | undefined,
+  defaults: { slug: string; label: string },
+  root: URL,
+  base: string,
+  sidebarIsArray: boolean,
+): PageConfig | null {
+  if (!option) return null;
+  const opts = typeof option === "string" ? { file: option } : option;
+  const file = fileURLToPath(new URL(opts.file, root));
+  if (!existsSync(file)) {
+    throw new Error(`[${PKG}] ${name} file "${opts.file}" not found (resolved to ${file}).`);
+  }
+  const slug = opts.slug ?? defaults.slug;
+  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(slug)) {
+    throw new Error(
+      `[${PKG}] Invalid ${name.toLowerCase()} slug "${slug}". Use lowercase letters, digits and hyphens, with "/" between segments.`,
+    );
+  }
+  return {
+    file,
+    slug,
+    label: opts.label ?? defaults.label,
+    showInFooter: opts.showInFooter ?? false,
+    href: `${base.replace(/\/$/, "")}/${slug}/`,
+    // A user-defined sidebar can carry the link (so it also takes part in
+    // prev/next pagination). Starlight's auto-generated sidebar has no config
+    // array to extend, so the Sidebar component renders the link itself then.
+    inSidebar: sidebarIsArray,
+  };
+}
+
+/**
+ * Source of the licence virtual module. Markdown is rendered as Markdown;
+ * anything else (a plain `LICENSE`) is exported as raw text. Both variants
+ * export the same names, since ESM fails on a missing named import.
+ */
+export function licenseModule(file: string): string {
+  return /\.(md|markdown)$/i.test(file)
+    ? `export { compiledContent, getHeadings } from ${JSON.stringify(file)};\nexport const text = null;`
+    : `export { default as text } from ${JSON.stringify(`${file}?raw`)};\nexport const compiledContent = null;\nexport const getHeadings = () => [];`;
+}
 
 const defaultComponents: Record<string, string> = {
   SkipLink: `${PKG}/components/SkipLink.astro`,
@@ -119,13 +176,13 @@ const defaultComponents: Record<string, string> = {
 /**
  * Exposes plugin options to components at render time via virtual modules.
  * `notFoundImage` resolves to a bundled asset URL (or `false` when disabled).
- * `changelog` is `null` or `{ slug, label, showInFooter, href }`; when set, a
- * second module re-exports the user's Markdown file (`compiledContent`,
- * `getHeadings`, …) for the changelog route.
+ * `changelog` and `license` are `null` or `{ slug, label, showInFooter, href }`;
+ * when set, a second module per page re-exports the user's file for its route.
  */
 function vitePluginYetiConfig(
   notFoundImage: YetiThemeConfig["notFoundImage"],
-  changelog: ChangelogConfig | null,
+  changelog: PageConfig | null,
+  license: PageConfig | null,
   headerLinks: YetiThemeConfig["headerLinks"],
   pageActions: YetiThemeConfig["pageActions"],
 ) {
@@ -141,19 +198,22 @@ function vitePluginYetiConfig(
           `${PKG}/assets/404.svg`;
     source = `import art from ${JSON.stringify(`${specifier}?url`)};\nexport const notFoundImage = art;`;
   }
-  const publicChangelog = changelog && {
-    slug: changelog.slug,
-    label: changelog.label,
-    showInFooter: changelog.showInFooter,
-    href: changelog.href,
-    inSidebar: changelog.inSidebar,
-  };
-  source += `\nexport const changelog = ${JSON.stringify(publicChangelog)};`;
+  const publicPage = (page: PageConfig | null) =>
+    page && {
+      slug: page.slug,
+      label: page.label,
+      showInFooter: page.showInFooter,
+      href: page.href,
+      inSidebar: page.inSidebar,
+    };
+  source += `\nexport const changelog = ${JSON.stringify(publicPage(changelog))};`;
+  source += `\nexport const license = ${JSON.stringify(publicPage(license))};`;
   source += `\nexport const headerLinks = ${JSON.stringify(headerLinks ?? [])};`;
   source += `\nexport const pageActions = ${JSON.stringify(pageActions ?? {})};`;
 
   const modules: Record<string, string> = { "virtual:starlight-theme-yeti/config": source };
   if (changelog) modules["virtual:starlight-theme-yeti/changelog"] = `export * from ${JSON.stringify(changelog.file)};`;
+  if (license) modules["virtual:starlight-theme-yeti/license"] = licenseModule(license.file);
 
   return {
     name: "vite-plugin-starlight-theme-yeti-config",
@@ -171,51 +231,49 @@ export default function starlightThemeYeti(config?: YetiThemeConfig): StarlightP
     name: "@myerscode/starlight-theme-yeti",
     hooks: {
       "config:setup"({ config: starlightConfig, updateConfig, addIntegration, astroConfig, logger }) {
-        const changelogOption =
-          !config?.changelog
-            ? undefined
-            : typeof config.changelog === "string"
-              ? { file: config.changelog }
-              : config.changelog;
-        let changelog: ChangelogConfig | null = null;
-        if (changelogOption) {
-          const file = fileURLToPath(new URL(changelogOption.file, astroConfig.root));
-          if (!existsSync(file)) {
-            throw new Error(
-              `[${PKG}] Changelog file "${changelogOption.file}" not found (resolved to ${file}).`,
-            );
-          }
-          const slug = changelogOption.slug ?? "changelog";
-          if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(slug)) {
-            throw new Error(
-              `[${PKG}] Invalid changelog slug "${slug}". Use lowercase letters, digits and hyphens, with "/" between segments.`,
-            );
-          }
-          changelog = {
-            file,
-            slug,
-            label: changelogOption.label ?? "[lucide:history] Changelog",
-            showInFooter: changelogOption.showInFooter ?? false,
-            href: `${astroConfig.base.replace(/\/$/, "")}/${slug}/`,
-            // A user-defined sidebar can carry the link (so it also takes part
-            // in prev/next pagination). Starlight's auto-generated sidebar has
-            // no config array to extend, so the Sidebar component renders the
-            // link itself in that case.
-            inSidebar: Array.isArray(starlightConfig.sidebar),
-          };
+        const sidebarIsArray = Array.isArray(starlightConfig.sidebar);
+        const changelog = resolvePage(
+          "Changelog",
+          config?.changelog,
+          { slug: "changelog", label: "[lucide:history] Changelog" },
+          astroConfig.root,
+          astroConfig.base,
+          sidebarIsArray,
+        );
+        const license = resolvePage(
+          "License",
+          config?.license,
+          { slug: "license", label: "[lucide:scale] License" },
+          astroConfig.root,
+          astroConfig.base,
+          sidebarIsArray,
+        );
+        if (changelog && license && changelog.slug === license.slug) {
+          throw new Error(`[${PKG}] The changelog and license pages cannot share the slug "${license.slug}".`);
         }
+        const pages = { changelog, license };
 
         addIntegration({
           name: "starlight-theme-yeti-config",
           hooks: {
             "astro:config:setup"({ updateConfig: updateAstroConfig, injectRoute }) {
               updateAstroConfig({
-                vite: { plugins: [vitePluginYetiConfig(config?.notFoundImage, changelog, config?.headerLinks, config?.pageActions)] },
+                vite: {
+                  plugins: [
+                    vitePluginYetiConfig(config?.notFoundImage, changelog, license, config?.headerLinks, config?.pageActions),
+                  ],
+                },
               });
               if (changelog) {
                 injectRoute({
                   pattern: `/${changelog.slug}`,
                   entrypoint: `${PKG}/routes/Changelog.astro`,
+                });
+              }
+              if (license) {
+                injectRoute({
+                  pattern: `/${license.slug}`,
+                  entrypoint: `${PKG}/routes/License.astro`,
                 });
               }
             },
@@ -280,14 +338,16 @@ export default function starlightThemeYeti(config?: YetiThemeConfig): StarlightP
           ...(starlightConfig.customCss || []),
         ];
 
-        const sidebar =
-          changelog?.inSidebar && Array.isArray(starlightConfig.sidebar)
-            ? wireChangelogLink(starlightConfig.sidebar, changelog)
-            : undefined;
-        if (changelog && !changelog.inSidebar && userOverrides.Sidebar !== undefined) {
-          logger.warn(
-            "changelog: the sidebar is auto-generated and the theme's Sidebar component is overridden, so no navigation link was added. Define `sidebar` in your Starlight config or set `changelog.showInFooter`.",
-          );
+        let sidebar: any[] | undefined;
+        for (const [name, page] of Object.entries(pages)) {
+          if (!page) continue;
+          if (page.inSidebar) {
+            sidebar = wirePageLink(sidebar ?? (starlightConfig.sidebar as any[]), page);
+          } else if (userOverrides.Sidebar !== undefined) {
+            logger.warn(
+              `${name}: the sidebar is auto-generated and the theme's Sidebar component is overridden, so no navigation link was added. Define \`sidebar\` in your Starlight config or set \`${name}.showInFooter\`.`,
+            );
+          }
         }
 
         updateConfig({

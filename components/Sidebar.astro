@@ -2,27 +2,26 @@
 import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
 import SidebarSublist from "./SidebarSublist.astro";
 // @ts-ignore — virtual module provided by the plugin's Vite integration
-import { changelog } from "virtual:starlight-theme-yeti/config";
+import { changelog, license } from "virtual:starlight-theme-yeti/config";
 
 const { sidebar } = Astro.locals.starlightRoute;
 
 // With Starlight's auto-generated sidebar the plugin has no config array to
-// add the changelog link to, so append it at render time instead.
+// add the changelog/licence links to, so append them at render time instead.
 const trim = (path: string) => path.replace(/\/$/, "");
-const entries =
-  changelog && !changelog.inSidebar
-    ? [
-        ...sidebar,
-        {
-          type: "link" as const,
-          label: changelog.label,
-          href: changelog.href,
-          isCurrent: trim(Astro.url.pathname) === trim(changelog.href),
-          badge: undefined,
-          attrs: {},
-        },
-      ]
-    : sidebar;
+const entries = [
+  ...sidebar,
+  ...[changelog, license]
+    .filter((page) => page && !page.inSidebar)
+    .map((page) => ({
+      type: "link" as const,
+      label: page.label,
+      href: page.href,
+      isCurrent: trim(Astro.url.pathname) === trim(page.href),
+      badge: undefined,
+      attrs: {},
+    })),
+];
 ---
 
 <div class="flex h-full flex-col px-3 py-4">

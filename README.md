@@ -10,6 +10,7 @@ A clean, modern [Starlight](https://starlight.astro.build/) theme with Tailwind 
 - Branded 404 page out of the box — add your own `src/content/docs/404.md` to replace it
 - Colour palettes via the `palette` option: `yeti` (default, monochrome silver) or `black`, `blue`, `green`, `orange`, `purple`, `red` or `yellow`
 - Changelog page via the `changelog` option: renders a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) file with per-release badges, linked from the sidebar (auto-generated or custom)
+- Licence page via the `license` option: renders a plain-text `LICENSE` or Markdown file, placed and linked like the changelog
 - Header navigation via the `headerLinks` option, with icon support and current-page highlighting
 - Page actions via the `pageActions` option: copy the page as Markdown, or open it in ChatGPT or Claude
 - Custom components: header, sidebar, pagination, table of contents, hero, footer and more
@@ -102,12 +103,15 @@ starlightThemeYeti({
   // Keep a Changelog file rendered at /changelog/ and linked from the sidebar
   // (a string is shorthand for `{ file }`; `slug`, `label` and `showInFooter` are optional).
   changelog: { file: './CHANGELOG.md', showInFooter: true },
+  // Licence rendered at /license/ and linked from the sidebar: a plain-text LICENSE
+  // or a Markdown file (same options as `changelog`; default label `[lucide:scale] License`).
+  license: './LICENSE',
 })
 ```
 
-### Changelog placement
+### Changelog and licence placement
 
-The changelog link works with both sidebar modes:
+The changelog and licence links work with both sidebar modes (the examples below use the changelog; the licence works the same with `slug: 'license'`):
 
 - **Auto-generated sidebar** (no `sidebar` config): the link is appended to the end of the navigation.
 - **Custom sidebar**: the link is appended to the end by default. To position it yourself, add an entry pointing at the changelog anywhere in your sidebar — the theme wires it to the rendered page, keeping your position and label:

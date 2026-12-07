@@ -92,6 +92,8 @@ export default defineConfig({
           // Changelog page from a Keep a Changelog file (a string is shorthand for `{ file }`).
           // Linked from the sidebar (see the 'Release Notes' entry above); `slug` and `label` are optional
           changelog: { file: '../CHANGELOG.md', showInFooter: true },
+          // Licence page from a plain-text LICENSE or a Markdown file, appended to the sidebar
+          license: { file: '../LICENSE', showInFooter: true },
         }),
       ],
     }),
