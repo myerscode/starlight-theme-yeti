@@ -1,6 +1,10 @@
 ---
+import { wrapTables } from "./wrap-tables";
+
+// Starlight's markdown.css (which scrolls tables) never loads with this override,
+// so wrap tables here instead of in a rehype plugin, which Astro 7 only runs when
+// @astrojs/markdown-remark is installed.
+const html = wrapTables(await Astro.slots.render("default"));
 ---
 
-<div class="sl-markdown-content">
-  <slot />
-</div>
+<div class="sl-markdown-content" set:html={html} />
