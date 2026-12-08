@@ -3,7 +3,7 @@ title: Components
 description: All 18 component overrides registered by the theme
 ---
 
-The theme overrides 18 Starlight components. Each can be replaced with your own component or disabled via the [`overrides` setting](/guides/settings/#plugin-options).
+The theme overrides 18 Starlight components. Each can be replaced with your own component or disabled via the [`overrides` setting](../guides/settings/#plugin-options).
 
 | Override | What it does |
 |----------|--------------|
