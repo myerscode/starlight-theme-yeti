@@ -25,12 +25,12 @@ const page = { file: "/repo/CHANGELOG.md", href: "/docs/changelog/" };
 const read = () => changelog;
 
 test("resolveVersion reads the changelog for true and links the badge to it", () => {
-  assert.deepEqual(resolveVersion(true, page, read), { text: "v1.4.0", href: "/docs/changelog/" });
+  assert.deepEqual(resolveVersion(true, page, read), { text: "1.4.0", href: "/docs/changelog/" });
 });
 
-test("resolveVersion shows a given string as is, prefixing v only for a bare number", () => {
-  assert.deepEqual(resolveVersion("2.0.0-rc.1", null, read), { text: "v2.0.0-rc.1", href: null });
-  assert.deepEqual(resolveVersion("Beta", page, read), { text: "Beta", href: "/docs/changelog/" });
+test("resolveVersion shows a given string exactly as written", () => {
+  assert.deepEqual(resolveVersion("2026.1.0", null, read), { text: "2026.1.0", href: null });
+  assert.deepEqual(resolveVersion("v2.0.0-rc.1", page, read), { text: "v2.0.0-rc.1", href: "/docs/changelog/" });
 });
 
 test("resolveVersion is off by default and when the changelog has no release", () => {

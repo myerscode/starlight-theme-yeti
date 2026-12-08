@@ -108,7 +108,7 @@ starlightThemeYeti({
   // or a Markdown file (same options as `changelog`; default label `[lucide:scale] License`).
   license: './LICENSE',
   // Version badge beside the title, linking to the changelog: `true` reads the latest
-  // release from the changelog file, or pass a fixed value such as '1.4.0'.
+  // release from the changelog file, or pass a fixed value such as '1.4.0' (shown as written).
   version: true,
 })
 ```

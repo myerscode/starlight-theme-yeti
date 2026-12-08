@@ -160,8 +160,9 @@ export function latestChangelogVersion(markdown: string): string | null {
 }
 
 /**
- * Resolves the `version` option into the badge text (with a `v` prefix for a
- * bare number) and its link, or `null` when the badge is off or no version is found.
+ * Resolves the `version` option into the badge text, exactly as written (CalVer
+ * `2026.1.0` and SemVer `v1.2.0` tags both stay as tagged), and its link, or `null`
+ * when the badge is off or no version is found.
  */
 export function resolveVersion(
   option: YetiThemeConfig["version"],
@@ -171,7 +172,7 @@ export function resolveVersion(
   if (!option) return null;
   const raw = option === true ? changelog && latestChangelogVersion(readFile(changelog.file)) : option;
   if (!raw) return null;
-  return { text: /^\d/.test(raw) ? `v${raw}` : raw, href: changelog?.href ?? null };
+  return { text: raw, href: changelog?.href ?? null };
 }
 
 /**

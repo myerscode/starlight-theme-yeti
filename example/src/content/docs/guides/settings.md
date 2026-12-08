@@ -159,9 +159,9 @@ Shows a small version badge beside the site title, as in this site's header. Whe
 // Read the latest release from the changelog (the first `##` heading that is not Unreleased)
 starlightThemeYeti({ changelog: './CHANGELOG.md', version: true })
 
-// or show a fixed value; a bare number gets a `v` prefix
-starlightThemeYeti({ version: '2.0.0' })   // shows v2.0.0
-starlightThemeYeti({ version: 'Beta' })    // shows Beta
+// or show a fixed value, exactly as written
+starlightThemeYeti({ version: 'v2.0.0' })
+starlightThemeYeti({ version: 'Beta' })
 
 // Omitted or `false` (the default) means no badge
 starlightThemeYeti({ version: false })
