@@ -51,6 +51,13 @@ pnpm dev
 | `Hero` | Splash page hero | `overrides: { Hero: false }` |
 | `Footer` | Page footer | `overrides: { Footer: false }` |
 
+A table wider than the column scrolls inside it instead of pushing the page wider:
+
+| Method | Fully qualified name | Returns | Example |
+|--------|----------------------|---------|---------|
+| `rupert()` | `Myerscode\Corgis\Pack\Rupert::giveTreatsAndDecideOnZoomies()` | `Myerscode\Corgis\Pack\Rupert` | `$pack->rupert('Rupert',treats:5,zoomies:false)` |
+| `gerald()` | `Myerscode\Corgis\Pack\Gerald::filterToysByCallback()` | `array<int,Myerscode\Corgis\Toy>` | `$pack->gerald(['ball','rope'],fn($t)=>$t!=='rope')` |
+
 ## Lists
 
 ### Unordered

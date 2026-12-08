@@ -82,15 +82,22 @@
 }
 
 /* The theme replaces MarkdownContent, so Starlight's markdown.css (which makes
-   tables scroll) never loads. On phones, scroll wide tables inside the column
-   instead of widening the page. shortcut: desktop keeps full-width tables, so a
-   table wider than the content column still overflows there. */
-@media (max-width: 50rem) {
-  .sl-markdown-content table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
+   tables scroll) never loads. The theme's rehype plugin wraps each table in
+   .yeti-table-scroll instead: a wide table scrolls inside the column at any
+   width, and a narrow one still fills it. */
+.sl-markdown-content .yeti-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+.sl-markdown-content .yeti-table-scroll > table {
+  margin-bottom: 0;
+}
+
+.sl-markdown-content .yeti-table-scroll:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
 }
 
 .sl-markdown-content th,
