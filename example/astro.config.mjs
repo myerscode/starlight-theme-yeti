@@ -14,6 +14,8 @@ import { linkableGroups } from '@myerscode/starlight-theme-yeti/sidebar';
 
 export default defineConfig({
   site: 'https://myerscode.github.io/starlight-theme-yeti',
+  // Served from the repository's GitHub Pages subpath; links in the content are relative
+  base: '/starlight-theme-yeti',
   vite: {
     plugins: [tailwindcss()],
   },

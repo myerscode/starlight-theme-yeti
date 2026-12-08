@@ -134,7 +134,7 @@ If you replace the theme's `Sidebar` component via `overrides` and use an auto-g
 
 ## Example
 
-A demo site showcasing every component and setting lives in [`example/`](./example/). It consumes the theme source directly, so it doubles as a development playground:
+A demo site showcasing every component and setting lives in [`example/`](./example/), and is published at **[myerscode.github.io/starlight-theme-yeti](https://myerscode.github.io/starlight-theme-yeti/)** by the `Deploy demo` workflow on every change to `main`. It consumes the theme source directly, so it doubles as a development playground (served under `/starlight-theme-yeti/`, the same base path as on GitHub Pages):
 
 ```sh
 pnpm install

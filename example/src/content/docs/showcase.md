@@ -22,7 +22,7 @@ Regular paragraph text with **bold**, *italic*, `inline code`, and [a link](../g
 
 ## Code Blocks
 
-Rendered by [Expressive Code](https://expressive-code.com/) with the `github-light-default` / `github-dark-default` themes — see [Theme Settings](/guides/settings/#code-block-theming) to swap them.
+Rendered by [Expressive Code](https://expressive-code.com/) with the `github-light-default` / `github-dark-default` themes — see [Theme Settings](../guides/settings/#code-block-theming) to swap them.
 
 ```typescript title="index.ts" ins={5} del={2} {8-9}
 import starlightThemeYeti from '@myerscode/starlight-theme-yeti';
@@ -85,7 +85,7 @@ Badge rows written on consecutive lines, as in a README, stay on one line:
 ![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 
-### [Linked heading](/guides/)
+### [Linked heading](../guides/)
 
 A heading that is a link, as READMEs often write them, keeps the heading style and underlines on hover.
 

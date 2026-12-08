@@ -9,7 +9,7 @@ Every colour in the theme comes from Starlight's `--sl-color-*` tokens, and the 
 starlightThemeYeti({ palette: 'blue' })
 ```
 
-The coloured presets keep the accent mid-strength rather than vivid, and tint the grays slightly towards the same hue. The screenshots below are the [Showcase](/showcase/) page built with each preset.
+The coloured presets keep the accent mid-strength rather than vivid, and tint the grays slightly towards the same hue. The screenshots below are the [Showcase](../../showcase/) page built with each preset.
 
 ## Yeti (default)
 

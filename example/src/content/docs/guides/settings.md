@@ -63,7 +63,7 @@ Resolution order for each component:
 3. Unset — the theme's component renders
 4. Anything in Starlight's own `components` config wins over all of the above
 
-See the [Components](/components/) section for what each override does.
+See the [Components](../../components/) section for what each override does.
 
 ### `palette`
 
@@ -77,7 +77,7 @@ Every colour in the theme comes from Starlight's `--sl-color-*` tokens, and `pal
 starlightThemeYeti({ palette: 'blue' })
 ```
 
-See [Colour Palettes](/guides/palettes/) for screenshots of each preset. Only the selected palette is bundled into the theme's stylesheet, so there is no additional CSS request. An unknown value throws at build time.
+See [Colour Palettes](../palettes/) for screenshots of each preset. Only the selected palette is bundled into the theme's stylesheet, so there is no additional CSS request. An unknown value throws at build time.
 
 To tweak a preset, declare the `--sl-color-*` tokens you want to change in your own `customCss`, which is loaded after the palette:
 
@@ -127,7 +127,7 @@ export default defineConfig({
 
 ### `changelog`
 
-Point the theme at a Markdown changelog written in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and it renders the file as a styled page inside the normal Starlight frame: each release is a row with the version and date on the left and the notes on the right, with `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security` sections shown as coloured badges. The right-hand table of contents lists the versions, `[Unreleased]` is highlighted and `[YANKED]` releases are flagged. Reference definitions at the bottom of the file (`[1.1.0]: https://…/compare/v1.0.0...v1.1.0`) turn each version into a link, as on this site's [Changelog](/changelog/).
+Point the theme at a Markdown changelog written in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and it renders the file as a styled page inside the normal Starlight frame: each release is a row with the version and date on the left and the notes on the right, with `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security` sections shown as coloured badges. The right-hand table of contents lists the versions, `[Unreleased]` is highlighted and `[YANKED]` releases are flagged. Reference definitions at the bottom of the file (`[1.1.0]: https://…/compare/v1.0.0...v1.1.0`) turn each version into a link, as on this site's [Changelog](../../changelog/).
 
 ```js
 // A string is shorthand for `{ file }`
@@ -171,7 +171,7 @@ With `version: true` and no changelog, or a changelog with no released version y
 
 ### `license`
 
-Renders the project's licence as a page inside the normal Starlight frame, linked from the sidebar in the same way as the changelog. A plain-text `LICENSE` is shown as preformatted text with its line breaks kept; a Markdown file (`.md`) is rendered as Markdown, and its `# Heading` becomes the page title. This site's [License](/license/) page is built from the repo's `LICENSE`.
+Renders the project's licence as a page inside the normal Starlight frame, linked from the sidebar in the same way as the changelog. A plain-text `LICENSE` is shown as preformatted text with its line breaks kept; a Markdown file (`.md`) is rendered as Markdown, and its `# Heading` becomes the page title. This site's [License](../../license/) page is built from the repo's `LICENSE`.
 
 ```js
 // A string is shorthand for `{ file }`
@@ -230,7 +230,7 @@ This site uses [Lucide](https://lucide.dev/) icons (`@iconify-json/lucide`). Ins
 
 | Frontmatter | Component | Demo |
 |-------------|-----------|------|
-| `banner.content` | `Banner` | [Showcase](/showcase/) |
-| `template: splash` + `hero` | `Hero`, `CallToAction` | [Home](/) |
+| `banner.content` | `Banner` | [Showcase](../../showcase/) |
+| `template: splash` + `hero` | `Hero`, `CallToAction` | [Home](../../) |
 | `lastUpdated` | `LastUpdated` | Footer of every page |
 | `prev` / `next` | `Pagination` | Bottom of every page |

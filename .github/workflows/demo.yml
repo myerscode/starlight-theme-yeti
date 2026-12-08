@@ -1,0 +1,73 @@
+name: Deploy demo
+
+# Builds the example site in example/ from the theme source in this repository
+# and publishes it to GitHub Pages at https://myerscode.github.io/starlight-theme-yeti/.
+# The published starlight-github-pages-action installs the theme from npm, so it
+# cannot show unreleased theme changes; this workflow builds the workspace copy.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'example/**'
+      - 'components/**'
+      - 'routes/**'
+      - 'styles/**'
+      - 'assets/**'
+      - 'index.ts'
+      - 'sidebar.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'CHANGELOG.md'
+      - 'LICENSE'
+      - '.github/workflows/demo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling a live deploy
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      # Keep the major in step with the pnpm that writes pnpm-lock.yaml (as in ci.yml)
+      - name: Install pnpm
+        run: npm install -g pnpm@12
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build example site
+        working-directory: example
+        run: pnpm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: example/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
