@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-08
+### New Features
+- [`21969cf`](https://github.com/myerscode/starlight-theme-yeti/commit/21969cfc8fea803ecf8ed088af596618f3229f87) - **theme**: add a license page option *(PR [#55](https://github.com/myerscode/starlight-theme-yeti/pull/55) by [@oniice](https://github.com/oniice))*
+- [`52106e4`](https://github.com/myerscode/starlight-theme-yeti/commit/52106e4232d9fb0f0c7a2ff04971d1f965101eac) - **theme**: add a version badge to the header *(PR [#59](https://github.com/myerscode/starlight-theme-yeti/pull/59) by [@oniice](https://github.com/oniice))*
+
+### Bug Fixes
+- [`20ab73a`](https://github.com/myerscode/starlight-theme-yeti/commit/20ab73a43ff4ed331759dfa82d3dee2b707f0f23) - **ci**: run dependabot auto-merge on pull_request *(PR [#54](https://github.com/myerscode/starlight-theme-yeti/pull/54) by [@oniice](https://github.com/oniice))*
+- [`f382a62`](https://github.com/myerscode/starlight-theme-yeti/commit/f382a62071a830e7794bd3b6b86adecbfa586f9a) - **theme**: scroll wide tables at every width *(PR [#56](https://github.com/myerscode/starlight-theme-yeti/pull/56) by [@oniice](https://github.com/oniice))*
+- [`e8ecd26`](https://github.com/myerscode/starlight-theme-yeti/commit/e8ecd26a0720cd0a9b166d62c1b9e0f0b7c6cc18) - **theme**: style linked headings like headings *(PR [#57](https://github.com/myerscode/starlight-theme-yeti/pull/57) by [@oniice](https://github.com/oniice))*
+- [`b03f8f8`](https://github.com/myerscode/starlight-theme-yeti/commit/b03f8f802472a6d0bc14d7c3c2d84f527fb85811) - **a11y**: fixes from a cross-browser audit *(PR [#58](https://github.com/myerscode/starlight-theme-yeti/pull/58) by [@oniice](https://github.com/oniice))*
+
+
 ## [1.3.1] - 2026-12-01
 ### New Features
 - [`f2293b1`](https://github.com/myerscode/starlight-theme-yeti/commit/f2293b1a00f8951144c1fe0a8c1bd4090d96508b) - **ci**: add shared dependabot auto-merge *(PR [#20](https://github.com/myerscode/starlight-theme-yeti/pull/20) by [@oniice](https://github.com/oniice))*
@@ -49,3 +61,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 [1.2.0]: https://github.com/myerscode/starlight-theme-yeti/compare/1.1.0...1.2.0
 [1.3.1]: https://github.com/myerscode/starlight-theme-yeti/compare/1.3.0...1.3.1
+[1.4.0]: https://github.com/myerscode/starlight-theme-yeti/compare/1.3.1...1.4.0
