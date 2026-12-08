@@ -151,6 +151,24 @@ The link is appended as the **last** entry of your `sidebar` config. If you leav
 
 The page is served at a single root-locale route; there are no per-locale changelogs.
 
+### `version`
+
+Shows a small version badge beside the site title, as in this site's header. When a [`changelog`](#changelog) is set the badge links to it. It is hidden on phones, where the header has no room.
+
+```js
+// Read the latest release from the changelog (the first `##` heading that is not Unreleased)
+starlightThemeYeti({ changelog: './CHANGELOG.md', version: true })
+
+// or show a fixed value, exactly as written
+starlightThemeYeti({ version: 'v2.0.0' })
+starlightThemeYeti({ version: 'Beta' })
+
+// Omitted or `false` (the default) means no badge
+starlightThemeYeti({ version: false })
+```
+
+With `version: true` and no changelog, or a changelog with no released version yet, the build logs a warning and shows no badge.
+
 ### `license`
 
 Renders the project's licence as a page inside the normal Starlight frame, linked from the sidebar in the same way as the changelog. A plain-text `LICENSE` is shown as preformatted text with its line breaks kept; a Markdown file (`.md`) is rendered as Markdown, and its `# Heading` becomes the page title. This site's [License](/license/) page is built from the repo's `LICENSE`.

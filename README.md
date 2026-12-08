@@ -11,6 +11,7 @@ A clean, modern [Starlight](https://starlight.astro.build/) theme with Tailwind 
 - Colour palettes via the `palette` option: `yeti` (default, monochrome silver) or `black`, `blue`, `green`, `orange`, `purple`, `red` or `yellow`
 - Changelog page via the `changelog` option: renders a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) file with per-release badges, linked from the sidebar (auto-generated or custom)
 - Licence page via the `license` option: renders a plain-text `LICENSE` or Markdown file, placed and linked like the changelog
+- Version badge beside the site title via the `version` option: a fixed value, or `true` to read the latest release from the changelog
 - Header navigation via the `headerLinks` option, with icon support and current-page highlighting
 - Page actions via the `pageActions` option: copy the page as Markdown, or open it in ChatGPT or Claude
 - Custom components: header, sidebar, pagination, table of contents, hero, footer and more
@@ -106,6 +107,9 @@ starlightThemeYeti({
   // Licence rendered at /license/ and linked from the sidebar: a plain-text LICENSE
   // or a Markdown file (same options as `changelog`; default label `[lucide:scale] License`).
   license: './LICENSE',
+  // Version badge beside the title, linking to the changelog: `true` reads the latest
+  // release from the changelog file, or pass a fixed value such as '1.4.0' (shown as written).
+  version: true,
 })
 ```
 

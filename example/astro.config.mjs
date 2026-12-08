@@ -94,6 +94,8 @@ export default defineConfig({
           changelog: { file: '../CHANGELOG.md', showInFooter: true },
           // Licence page from a plain-text LICENSE or a Markdown file, appended to the sidebar
           license: { file: '../LICENSE', showInFooter: true },
+          // Version badge beside the title: `true` reads the latest release from the changelog
+          version: true,
         }),
       ],
     }),
