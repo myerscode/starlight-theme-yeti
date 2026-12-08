@@ -6,17 +6,21 @@ import SocialIcons from "virtual:starlight/components/SocialIcons";
 import { Icon } from "astro-icon/components";
 import ThemeSelect from "./ThemeSelect.astro";
 import { parseIcon } from "./parse-icon";
+import { withBase } from "./with-base";
 // @ts-ignore — virtual module provided by the plugin's Vite integration
 import { headerLinks, version } from "virtual:starlight-theme-yeti/config";
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 const trim = (path: string) => path.replace(/\/$/, "");
-const links = headerLinks.map((link: { label: string; href: string }) => ({
-  ...parseIcon(link.label),
-  href: link.href,
-  external: /^https?:\/\//.test(link.href),
-  current: trim(Astro.url.pathname) === trim(link.href),
-}));
+const links = headerLinks.map((link: { label: string; href: string }) => {
+  const href = withBase(link.href, import.meta.env.BASE_URL);
+  return {
+    ...parseIcon(link.label),
+    href,
+    external: /^https?:\/\//.test(href),
+    current: trim(Astro.url.pathname) === trim(href),
+  };
+});
 ---
 
 <div class="flex w-full min-w-0 items-center justify-between gap-3 px-2 min-[50rem]:gap-6">
