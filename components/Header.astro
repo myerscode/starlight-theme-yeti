@@ -7,7 +7,7 @@ import { Icon } from "astro-icon/components";
 import ThemeSelect from "./ThemeSelect.astro";
 import { parseIcon } from "./parse-icon";
 // @ts-ignore — virtual module provided by the plugin's Vite integration
-import { headerLinks } from "virtual:starlight-theme-yeti/config";
+import { headerLinks, version } from "virtual:starlight-theme-yeti/config";
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 const trim = (path: string) => path.replace(/\/$/, "");
@@ -20,7 +20,8 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
 ---
 
 <div class="flex w-full min-w-0 items-center justify-between gap-3 px-2 min-[50rem]:gap-6">
-  <!-- Brand -->
+  <!-- Brand, with the optional version badge beside it (not inside: no nested links) -->
+  <div class="flex min-w-0 items-center gap-2">
   <a href={siteTitleHref || "/"} class="flex min-w-0 items-center gap-2.5 text-lg font-bold tracking-tight text-(--sl-color-white) no-underline">
     {config.logo && logos.dark && (
       <>
@@ -44,6 +45,13 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
     )}
     <span class:list={["truncate whitespace-nowrap", { "sr-only": config.logo?.replacesTitle }]}>{siteTitle}</span>
   </a>
+  {version?.href && (
+    <a href={version.href} class="version-badge" aria-label={`Version ${version.text}, view the changelog`}>
+      {version.text}
+    </a>
+  )}
+  {version && !version.href && <span class="version-badge">{version.text}</span>}
+  </div>
 
   {links.length > 0 && (
     <nav aria-label="Header" class="hidden md:flex flex-1 items-center gap-1">
@@ -104,6 +112,38 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
 
     .search-wrapper :global(button[data-open-modal]:hover) {
       border-color: var(--sl-color-text-accent) !important;
+    }
+  }
+
+  /* Version badge next to the title; hidden on phones, where the header has no room */
+  .version-badge {
+    display: none;
+    flex-shrink: 0;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 9999px;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono, var(--sl-font-system-mono));
+    font-size: var(--sl-text-xs);
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  a.version-badge {
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  a.version-badge:hover,
+  a.version-badge:focus-visible {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-white);
+  }
+
+  @media (min-width: 50rem) {
+    .version-badge {
+      display: inline-block;
     }
   }
 

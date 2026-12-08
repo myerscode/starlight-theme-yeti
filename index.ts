@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { StarlightPlugin } from "@astrojs/starlight/types";
 
@@ -60,6 +60,12 @@ export interface YetiThemeConfig {
    * label `[lucide:scale] License`. `false` (the default) disables it.
    */
   license?: PageOption;
+  /**
+   * Version badge next to the site title, linking to the changelog page when
+   * there is one. A string is shown as given (e.g. `'1.4.0'`); `true` reads the
+   * latest release from the `changelog` file. `false` (the default) hides it.
+   */
+  version?: boolean | string;
 }
 
 export interface PageConfig {
@@ -142,6 +148,33 @@ export function resolvePage(
 }
 
 /**
+ * The first released version in a Keep a Changelog file: the first `## ` heading
+ * that is not `Unreleased`, without brackets or its date (`## [1.2.0] - …` → `1.2.0`).
+ */
+export function latestChangelogVersion(markdown: string): string | null {
+  for (const [, heading] of markdown.matchAll(/^##\s+(.+)$/gm)) {
+    const version = heading.replace(/\s+-\s+.*$/, "").replace(/^\[([^\]]+)\].*$/, "$1").trim();
+    if (version && !/^unreleased$/i.test(version)) return version;
+  }
+  return null;
+}
+
+/**
+ * Resolves the `version` option into the badge text (with a `v` prefix for a
+ * bare number) and its link, or `null` when the badge is off or no version is found.
+ */
+export function resolveVersion(
+  option: YetiThemeConfig["version"],
+  changelog: Pick<PageConfig, "file" | "href"> | null,
+  readFile: (file: string) => string,
+): { text: string; href: string | null } | null {
+  if (!option) return null;
+  const raw = option === true ? changelog && latestChangelogVersion(readFile(changelog.file)) : option;
+  if (!raw) return null;
+  return { text: /^\d/.test(raw) ? `v${raw}` : raw, href: changelog?.href ?? null };
+}
+
+/**
  * Source of the licence virtual module. Markdown is rendered as Markdown;
  * anything else (a plain `LICENSE`) is exported as raw text. Both variants
  * export the same names, since ESM fails on a missing named import.
@@ -183,6 +216,7 @@ function vitePluginYetiConfig(
   notFoundImage: YetiThemeConfig["notFoundImage"],
   changelog: PageConfig | null,
   license: PageConfig | null,
+  version: ReturnType<typeof resolveVersion>,
   headerLinks: YetiThemeConfig["headerLinks"],
   pageActions: YetiThemeConfig["pageActions"],
 ) {
@@ -208,6 +242,7 @@ function vitePluginYetiConfig(
     };
   source += `\nexport const changelog = ${JSON.stringify(publicPage(changelog))};`;
   source += `\nexport const license = ${JSON.stringify(publicPage(license))};`;
+  source += `\nexport const version = ${JSON.stringify(version)};`;
   source += `\nexport const headerLinks = ${JSON.stringify(headerLinks ?? [])};`;
   source += `\nexport const pageActions = ${JSON.stringify(pageActions ?? {})};`;
 
@@ -252,6 +287,12 @@ export default function starlightThemeYeti(config?: YetiThemeConfig): StarlightP
           throw new Error(`[${PKG}] The changelog and license pages cannot share the slug "${license.slug}".`);
         }
         const pages = { changelog, license };
+        const version = resolveVersion(config?.version, changelog, (file) => readFileSync(file, "utf8"));
+        if (config?.version === true && !version) {
+          logger.warn(
+            "version: true reads the latest release from the changelog, but no changelog is set or it has no released version, so no badge is shown.",
+          );
+        }
 
         addIntegration({
           name: "starlight-theme-yeti-config",
@@ -260,7 +301,7 @@ export default function starlightThemeYeti(config?: YetiThemeConfig): StarlightP
               updateAstroConfig({
                 vite: {
                   plugins: [
-                    vitePluginYetiConfig(config?.notFoundImage, changelog, license, config?.headerLinks, config?.pageActions),
+                    vitePluginYetiConfig(config?.notFoundImage, changelog, license, version, config?.headerLinks, config?.pageActions),
                   ],
                 },
               });
