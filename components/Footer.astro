@@ -21,7 +21,7 @@ const links = [changelog, license]
       <EditLink {...Astro.props} />
       {links.map(({ href, icon, text }) => (
         <a href={href} class="inline-flex items-center gap-1.5 text-sm text-(--sl-color-gray-3) no-underline transition-colors hover:text-(--sl-color-white)">
-          {icon && <Icon name={icon} width="14" height="14" class="shrink-0" />}
+          {icon && <Icon aria-hidden="true" name={icon} width="14" height="14" class="shrink-0" />}
           {text}
         </a>
       ))}

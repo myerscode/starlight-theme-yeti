@@ -60,7 +60,7 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
               : "text-(--sl-color-gray-3) hover:bg-(--sl-color-gray-6)/50 hover:text-(--sl-color-white)",
           ]}
         >
-          {link.icon && <Icon name={link.icon} width="16" height="16" class="shrink-0 opacity-70" />}
+          {link.icon && <Icon aria-hidden="true" name={link.icon} width="16" height="16" class="shrink-0 opacity-70" />}
           {link.text}
         </a>
       ))}
@@ -96,7 +96,8 @@ const links = headerLinks.map((link: { label: string; href: string }) => ({
       padding: 0.4rem 0.875rem !important;
       background: var(--sl-color-gray-6) !important;
       font-size: var(--sl-text-sm) !important;
-      color: var(--sl-color-gray-3) !important;
+      /* gray-3 on gray-6 is 3.86:1 in light mode, under WCAG AA's 4.5:1 */
+      color: var(--sl-color-gray-2) !important;
       gap: 0.5rem !important;
       min-width: 12rem;
       transition: border-color 0.15s, box-shadow 0.15s;
