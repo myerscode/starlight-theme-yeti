@@ -17,19 +17,19 @@ const linkClass = "inline-flex items-center gap-1.5 text-sm text-(--sl-color-gra
   <div class="flex items-center gap-4">
     {showCopy && (
       <button type="button" data-copy-markdown aria-live="polite" class={`${linkClass} cursor-pointer bg-transparent p-0`}>
-        <Icon name="lucide:copy" width="14" height="14" class="shrink-0" />
+        <Icon aria-hidden="true" name="lucide:copy" width="14" height="14" class="shrink-0" />
         <span data-label>Copy as Markdown</span>
       </button>
     )}
     {showAi && pageActions.openInChatGPT && (
       <a href={`https://chatgpt.com/?q=${prompt}`} target="_blank" rel="noopener" class={linkClass}>
-        <Icon name="lucide:message-square" width="14" height="14" class="shrink-0" />
+        <Icon aria-hidden="true" name="lucide:message-square" width="14" height="14" class="shrink-0" />
         Open in ChatGPT
       </a>
     )}
     {showAi && pageActions.openInClaude && (
       <a href={`https://claude.ai/new?q=${prompt}`} target="_blank" rel="noopener" class={linkClass}>
-        <Icon name="lucide:sparkles" width="14" height="14" class="shrink-0" />
+        <Icon aria-hidden="true" name="lucide:sparkles" width="14" height="14" class="shrink-0" />
         Open in Claude
       </a>
     )}

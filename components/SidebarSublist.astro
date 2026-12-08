@@ -47,7 +47,7 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
                 : "text-(--sl-color-gray-3) hover:bg-(--sl-color-gray-6)/50 hover:text-(--sl-color-white)",
             ]}
           >
-            {icon && <Icon name={icon} width="16" height="16" class="shrink-0 opacity-70" />}
+            {icon && <Icon aria-hidden="true" name={icon} width="16" height="16" class="shrink-0 opacity-70" />}
             <span>{text}</span>
             {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
           </a>
@@ -76,7 +76,7 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
                 isGroupActive ? "text-(--sl-color-text-accent)" : "text-(--sl-color-white) hover:text-(--sl-color-text-accent)",
               ]}
             >
-              {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
+              {gIcon && <Icon aria-hidden="true" name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
               <span>{gText}</span>
               {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
             </a>
@@ -88,7 +88,7 @@ function findIndexEntry(entries: SidebarEntry[]): Link | null {
             >
               {!indexEntry && (
                 <span class="flex flex-1 items-center gap-2 text-sm font-semibold text-(--sl-color-white)">
-                  {gIcon && <Icon name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
+                  {gIcon && <Icon aria-hidden="true" name={gIcon} width="16" height="16" class="shrink-0 opacity-70" />}
                   <span>{gText}</span>
                   {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
                 </span>

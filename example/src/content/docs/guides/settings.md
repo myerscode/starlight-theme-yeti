@@ -5,20 +5,6 @@ sidebar:
   order: 2
 ---
 
-### `notFoundImage`
-
-The theme brands the built-in 404 page with its own artwork. Point it at your own image, or turn it off:
-
-```js
-// Path relative to your project root
-starlightThemeYeti({ notFoundImage: './src/assets/not-found.svg' })
-
-// or disable the image entirely
-starlightThemeYeti({ notFoundImage: false })
-```
-
-A `404.md` in your project that sets a `hero.image` always wins over this option.
-
 ## Code block theming
 
 The plugin also configures [Expressive Code](https://expressive-code.com/) so code blocks match the rest of the theme:
@@ -39,6 +25,20 @@ starlight({
 Set `expressiveCode: false` in Starlight to disable Expressive Code entirely — the plugin respects it.
 
 ## Plugin options
+
+### `notFoundImage`
+
+The theme brands the built-in 404 page with its own artwork. Point it at your own image, or turn it off:
+
+```js
+// Path relative to your project root
+starlightThemeYeti({ notFoundImage: './src/assets/not-found.svg' })
+
+// or disable the image entirely
+starlightThemeYeti({ notFoundImage: false })
+```
+
+A `404.md` in your project that sets a `hero.image` always wins over this option.
 
 ### `overrides`
 
