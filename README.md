@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/starlight-theme-yeti-banner-dark.png">
+  <img alt="starlight-theme-yeti" src="art/starlight-theme-yeti-banner-light.png">
+</picture>
+
 # @myerscode/starlight-theme-yeti
 
 A clean, modern [Starlight](https://starlight.astro.build/) theme with Tailwind CSS styling, icon support, and collapsible linked sidebar groups.
